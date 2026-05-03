@@ -186,7 +186,7 @@ function createProductCard(product) {
           Add to Cart
         </button>
 
-        <div class="quantity-control" aria-label="${product.name} quantity controls" hidden>
+        <div class="quantity-control" role="group" aria-label="${product.name} quantity controls" hidden>
           <button
             class="quantity-control__button"
             type="button"
@@ -338,13 +338,13 @@ function openModal() {
 
   state.lastFocusedElement = document.activeElement;
   elements.orderModal.hidden = false;
-  document.body.style.overflow = "hidden";
+  document.body.classList.add("modal-open");
   elements.startNewOrderButton.focus();
 }
 
 function closeModal() {
   elements.orderModal.hidden = true;
-  document.body.style.overflow = "";
+  document.body.classList.remove("modal-open");
   state.lastFocusedElement?.focus?.();
 }
 

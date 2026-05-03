@@ -19,6 +19,13 @@
   --radius-lg: 1.5rem;
   --radius-md: 1rem;
   --radius-pill: 999px;
+  --page-background:
+    radial-gradient(circle at top left, hsl(14 86% 42% / 0.08), transparent 22rem),
+    linear-gradient(180deg, hsl(20 50% 98%), hsl(20 40% 97%));
+  --overlay-background: hsl(0 0% 0% / 0.5);
+  --button-shadow: 0 0.5rem 1rem hsl(14 65% 9% / 0.08);
+  --page-padding: clamp(1.5rem, 2vw + 1rem, 2.5rem);
+  --panel-padding: clamp(1.5rem, 1.2vw + 1.1rem, 2rem);
 }
 
 *,
@@ -32,22 +39,21 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   min-height: 100vh;
   font-family: "Red Hat Text", sans-serif;
   color: var(--rose-900);
-  background:
-    radial-gradient(circle at top left, hsl(14 86% 42% / 0.08), transparent 22rem),
-    linear-gradient(180deg, hsl(20 50% 98%), hsl(20 40% 97%));
+  background: var(--page-background);
+}
+
+body.modal-open {
+  overflow: hidden;
 }
 
 img {
   display: block;
   max-width: 100%;
-}
-
-[hidden] {
-  display: none !important;
 }
 
 button {
@@ -57,7 +63,7 @@ button {
 .page {
   width: min(100%, 76rem);
   margin: 0 auto;
-  padding: 1.5rem;
+  padding: var(--page-padding);
   display: grid;
   gap: 2rem;
 }
@@ -106,8 +112,8 @@ button {
 
 .product-card__controls {
   position: absolute;
-  left: 50%;
-  bottom: -1.35rem;
+  inset-inline-start: 50%;
+  inset-block-end: -1.35rem;
   transform: translateX(-50%);
   width: min(10rem, calc(100% - 2rem));
 }
@@ -137,7 +143,7 @@ button {
   color: var(--rose-900);
   background: var(--white);
   border-color: var(--rose-300);
-  box-shadow: 0 0.5rem 1rem hsl(14 65% 9% / 0.08);
+  box-shadow: var(--button-shadow);
 }
 
 .quantity-control {
@@ -189,7 +195,7 @@ button {
 
 .cart-panel {
   align-self: start;
-  padding: 1.5rem;
+  padding: var(--panel-padding);
   border-radius: var(--radius-lg);
   background: var(--white);
   box-shadow: var(--shadow);
@@ -296,21 +302,22 @@ button {
 }
 
 .modal {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 20;
   display: grid;
   align-items: end;
 }
 
-.modal[hidden] {
+.modal[hidden],
+body [hidden] {
   display: none;
 }
 
 .modal__backdrop {
   position: absolute;
   inset: 0;
-  background: hsl(0 0% 0% / 0.5);
+  background: var(--overlay-background);
 }
 
 .modal__card {
@@ -353,11 +360,11 @@ button {
 }
 
 .order-summary-item:first-child {
-  padding-top: 0;
+  padding-block-start: 0;
 }
 
 .order-summary-item:last-child {
-  padding-bottom: 0;
+  padding-block-end: 0;
   border-bottom: 0;
 }
 
@@ -423,10 +430,6 @@ button:active {
 }
 
 @media (min-width: 40rem) {
-  .page {
-    padding: 2.5rem;
-  }
-
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -457,6 +460,19 @@ button:active {
 
   .cart-panel {
     position: sticky;
-    top: 2rem;
+    inset-block-start: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none;
+    transition: none;
   }
 }
